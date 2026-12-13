@@ -1,0 +1,11 @@
+{
+  "name": "tickoff-web",
+  "version": "1.3.0",
+  "private": true,
+  "description": "TickOff habit tracker \u2013 web UI with a Google Sheets backend (Apps Script)",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 .",
+    "dev": "node backend/dev/server.js",
+    "build": "npx --yes esbuild@0.24 js/main.js --bundle --format=iife --target=es2020 --outfile=js/app.bundle.js --legal-comments=none"
+  }
+}

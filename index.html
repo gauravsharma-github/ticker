@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Habit tracker with a built-in journal: streaks, list and agenda views, stats and notes. Syncs with your own Google Sheet.">
+  <title>TickOff – Habit Tracker</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <style>
+    .splash { position: absolute; inset: 0; display: grid; place-items: center; }
+    .splash div { width: 72px; height: 72px; border-radius: 20px; background: #FFDB0D; animation: breathe 1.2s ease-in-out infinite alternate; }
+    @keyframes breathe { from { transform: scale(.92); opacity: .7; } to { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <main id="view"><div class="splash" aria-label="Loading"><div></div></div></main>
+  </div>
+  <div id="overlays"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <noscript><p style="color:#fff;padding:24px;font-family:sans-serif">This app needs JavaScript.</p></noscript>
+  <script>
+    // Opened from disk (file://)? Browsers block ES modules there, so load the prebuilt bundle.
+    // Served over http(s)? Load the source modules directly (no build needed while developing).
+    (function () {
+      var s = document.createElement('script');
+      if (location.protocol === 'file:') { s.src = 'js/app.bundle.js'; }
+      else {
+        s.type = 'module'; s.src = 'js/main.js';
+        // Web app manifest (Add to Home screen). Browsers refuse it from file://, so only add it when served.
+        var m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m);
+      }
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
